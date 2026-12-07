@@ -284,7 +284,7 @@ h1 .g{background:linear-gradient(100deg,var(--brand),#fff 45%,var(--brand));back
 .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
 .pl.open .plus{transform:rotate(135deg)}
 .pname{margin-top:16px}.pname b{font-family:var(--serif);font-size:clamp(1rem,2.4vw,1.25rem);display:block;line-height:1.2}.pname small{color:var(--mute);font-size:.92rem}
-.pmenu{scroll-margin-bottom:24px;position:absolute;top:70%;inset-inline:0;margin-inline:auto;width:max-content;max-width:94%;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:22px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);
+.pmenu{scroll-margin-bottom:24px;position:absolute;top:70%;inset-inline:0;margin-inline:auto;width:max-content;max-width:none;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:22px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);
   background:color-mix(in srgb,var(--surface2) 90%,transparent);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:0 28px 54px -18px #000;
   visibility:hidden;opacity:0;transform:translateY(-16px) scale(.8);transform-origin:50% 0;transition:opacity .25s,transform .45s var(--ease),visibility 0s .45s;z-index:5}
 .pl.open .pmenu{visibility:visible;opacity:1;transform:none;transition-delay:0s}
@@ -293,7 +293,8 @@ h1 .g{background:linear-gradient(100deg,var(--brand),#fff 45%,var(--brand));back
 .pl.open .pmi{animation:popi .45s var(--ease) both;animation-delay:calc(var(--k)*.08s + .08s)}
 @keyframes popi{from{opacity:0;transform:translateY(-12px) scale(.8)}}
 .pmi .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--acc) 32%,transparent);border:1px solid var(--acc);flex:none}
-@media(max-width:860px){.plates{grid-template-columns:repeat(2,1fr);gap:26px 14px}.pbtn{max-width:190px}}
+@media(max-width:860px){.plates{grid-template-columns:repeat(2,1fr);gap:26px 14px}.pbtn{max-width:190px}
+.pl:nth-child(odd) .pmenu{margin:0;inset-inline:0 auto}.pl:nth-child(even) .pmenu{margin:0;inset-inline:auto 0}}
 /* dish header + panes */
 .dh{display:flex;gap:clamp(14px,3vw,28px);align-items:center;margin-top:10px}
 .dimg{width:clamp(96px,22vw,170px);aspect-ratio:1;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 3px var(--acc),0 18px 40px -16px #000}
@@ -371,7 +372,7 @@ const DISHES=[
   A('Dark Chocolate Soil','تُربة الشوكولاتة الداكنة (فتات)','دارك تشوكِلِت سُويل','dark CHOK-lit soyl',5),
   A('Brown Sugar Crunch','كرانش السكر البني','براون شُجر كرانش','brown SHUG-er crunch',15),
   A('Raspberry & Lemon Confit','كونفي التوت والليمون','راسبيري أند ليمن كونفي','RAZ-ber-ee and LEM-un kon-FEE',15)]},
-{id:'prof',img:1,en:'Le Profiteroles',ar:'لو بروفيترول',ph:'لُو بروفِيترُول',rs:'luh pruh-FIT-uh-rohlz',say:'Le Profiteroles',acc:'#e0a05a',hue:32,portion:{en:'1 portion',ar:'حصة واحدة'},
+{id:'prof',img:1,zoom:'style="transform:scale(1.4);transform-origin:56% 72%"',en:'Le Profiteroles',ar:'لو بروفيترول',ph:'لُو بروفِيترُول',rs:'luh pruh-FIT-uh-rohlz',say:'Le Profiteroles',acc:'#e0a05a',hue:32,portion:{en:'1 portion',ar:'حصة واحدة'},
  pitch:{en:'Le Profiteroles are light choux puffs filled with vanilla pastry cream and mascarpone chantilly, finished with a glossy dark-chocolate ganache.',
         ar:'لو بروفيترول كرات شو خفيفة محشوة بكريمة الفانيلا وشانتيلي الماسكاربوني، ومغطاة بغاناش الشوكولاتة الداكنة اللامعة.'},
  al:[['gluten','Eclair casing','قشرة الإكلير'],['eggs','Eclair casing, pastry cream','قشرة الإكلير وكريمة المحلبية'],['milk','Pastry cream, cream, butter, mascarpone','كريمة المحلبية والقشطة والزبدة والماسكاربوني']],
@@ -528,7 +529,7 @@ function ring(p,size){const c=2*Math.PI*24;return `<div class="prw"><svg class="
 function homeView(){
   const t=T(),n=NT();
   const plates=DISHES.map((d,i)=>`<div class="pl${st.pm===i?' open':''}" style="--acc:${d.acc};--i:${i}">
-    <button class="pbtn" data-act="pm" data-i="${i}" aria-haspopup="true" aria-expanded="${st.pm===i}" aria-label="${esc(d.en)} · ${esc(n.plus)}"><span class="pimg"><img src="${IMGS[d.img]}" alt=""></span><i class="plus" aria-hidden="true"></i></button>
+    <button class="pbtn" data-act="pm" data-i="${i}" aria-haspopup="true" aria-expanded="${st.pm===i}" aria-label="${esc(d.en)} · ${esc(n.plus)}"><span class="pimg"><img src="${IMGS[d.img]}" alt="" ${d.zoom||''}></span><i class="plus" aria-hidden="true"></i></button>
     <div class="pname"><b class="en">${esc(d.en)}</b><small>${esc(d.ar)}</small></div>
     <div class="pmenu" role="menu">${KEYS.map((k,j)=>`<button class="btn pmi" role="menuitem" data-act="go" data-i="${i}" data-k="${k}" style="--k:${j}"><span class="ic">${I[KIC[k]]}</span><span>${esc(n.tab[k])}</span></button>`).join('')}</div>
   </div>`).join('');
@@ -549,7 +550,7 @@ function dishView(){
   return `<section class="view" style="--acc:${d.acc}">
    <button class="btn sm back" data-act="home">${I.home} ${esc(t.back)}</button>
    <div class="dh">
-    <div class="dimg"><img src="${IMGS[d.img]}" alt="${esc(d.en)}"></div>
+    <div class="dimg"><img src="${IMGS[d.img]}" alt="${esc(d.en)}" ${d.zoom||''}></div>
     <div class="dtx">
       <h2 class="dtitle" dir="ltr" style="text-align:start">${letters}</h2>
       <p class="dar">${esc(d.ar)}</p>
