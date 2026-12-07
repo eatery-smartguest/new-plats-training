@@ -142,7 +142,8 @@ h1 .g{background:linear-gradient(100deg,var(--brand),#fff 45%,var(--brand));back
 @keyframes sweep{60%,100%{transform:translateX(120%)}}
 .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px 2px var(--acc);opacity:0;animation:tw 3.6s ease-in-out infinite;z-index:2}
 @keyframes tw{40%{opacity:1;transform:scale(1.6)}80%{opacity:0}}
-.dtitle{font-family:var(--serif);font-size:clamp(2.2rem,5.4vw,4.2rem);line-height:1.05;margin:.15em 0 .05em;font-weight:800}
+.dtitle .tw{display:inline-block;white-space:nowrap}
+.dtitle{font-family:var(--serif);font-size:clamp(1.8rem,7.4vw,4.2rem);line-height:1.05;margin:.15em 0 .05em;font-weight:800}
 .dtitle .l{display:inline-block;opacity:0;transform:translateY(30px);animation:wIn .7s var(--ease) forwards}
 .dar{font-size:1.5rem;color:var(--acc);font-weight:700;margin:0}
 .say{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
@@ -543,7 +544,7 @@ function homeView(){
 
 function dishView(){
   const t=T(),n=NT(),d=DISHES[st.d];
-  const letters=[...d.en].map((c,i)=>c===' '?' ':`<span class="l" style="animation-delay:${.15+i*.04}s">${esc(c)}</span>`).join('');
+  let li=0;const letters=d.en.split(' ').map(w=>`<span class="tw">${[...w].map(c=>`<span class="l" style="animation-delay:${.15+(li++)*.04}s">${esc(c)}</span>`).join('')}</span>`).join(' ');
   const tabs=KEYS.map(k=>`<button class="tab" role="tab" data-act="tab" data-k="${k}" aria-selected="${st.tab===k}">${I[KIC[k]]} ${esc(n.tab[k])}</button>`).join('');
   return `<section class="view" style="--acc:${d.acc}">
    <button class="btn sm back" data-act="home">${I.home} ${esc(t.back)}</button>
