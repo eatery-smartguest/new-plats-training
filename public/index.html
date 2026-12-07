@@ -209,8 +209,7 @@ h1 .g{background:linear-gradient(100deg,var(--brand),#fff 45%,var(--brand));back
 .scene::before{content:"";position:absolute;inset:11%;border-radius:50%;border:1px dashed color-mix(in srgb,var(--acc) 40%,transparent);animation:spin 60s linear infinite}
 .core{position:absolute;left:50%;top:50%;width:54%;aspect-ratio:1;margin:0;border-radius:50%;overflow:hidden;transform:translate(-50%,-50%);z-index:2;
   border:3px solid color-mix(in srgb,var(--acc) 70%,transparent);box-shadow:0 18px 40px -12px #000,0 0 0 8px color-mix(in srgb,var(--acc) 12%,transparent);transition:transform .9s var(--ease)}
-.core img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:kbc 18s ease-in-out infinite alternate}
-@keyframes kbc{from{transform:scale(1.12)}to{transform:scale(1.2) translate(-1%,-.5%)}}
+.core img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.12))}
 .xi{position:absolute;left:50%;top:50%;width:var(--b,80px);height:var(--b,80px);padding:0;border:0;background:none;z-index:3;transition:transform .9s var(--ease),opacity .6s}
 .drag .xi,.drag .core{transition:none}
 .ib{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;animation:bob 4.5s ease-in-out infinite;
@@ -402,7 +401,7 @@ const DISHES=[
   A('Pistachio Nuts','فستق','بيستاتشيو ناتس','pih-STASH-ee-oh nuts',5),
   A('Raspberry & Lemon Confit','كونفي التوت والليمون','راسبيري أند ليمن كونفي','RAZ-ber-ee and LEM-un kon-FEE',30),
   A('Edible Flowers','زهور صالحة للأكل','إيديبل فلاورز','ED-ih-bul FLOW-erz',2,'pcs')]},
-{id:'mango',img:3,en:'The Mango',ar:'ذا مانجو',ph:'ذَ مانغُو',rs:'thuh MANG-oh',say:'The Mango',acc:'#ff9a2e',hue:30,portion:{en:'1 portion',ar:'حصة واحدة'},
+{id:'mango',img:3,cz:1.2,zoom:'style="transform:scale(1.2)"',en:'The Mango',ar:'ذا مانجو',ph:'ذَ مانغُو',rs:'thuh MANG-oh',say:'The Mango',acc:'#ff9a2e',hue:30,portion:{en:'1 portion',ar:'حصة واحدة'},
  pitch:{en:'The Mango is a mango-shaped dessert: mango whipping ganache and mango confit on a pistachio sponge, sprayed with white chocolate and served with fresh mango purée, vanilla sablé and edible flowers.',
         ar:'ذا مانجو حلوى على شكل حبّة مانجو: غاناش المانجو المخفوق وكونفي المانجو فوق إسفنج الفستق، ومرشوشة بالشوكولاتة البيضاء، وتُقدَّم مع بيوريه المانجو الطازج وسابليه الفانيلا وزهور صالحة للأكل.'},
  al:[['milk','Mascarpone cream, white & milk chocolate','كريمة الماسكاربوني والشوكولاتة البيضاء وشوكولاتة الحليب'],['gluten','Sponge, sablé, feuilletine','الإسفنج والسابليه والفويتين'],['nuts','Pistachio sponge','إسفنج الفستق'],['eggs','Sponge (confirm with kitchen)','الإسفنج (أكّد مع المطبخ)']],
@@ -623,7 +622,7 @@ function explodeHTML(){
   const t=T(),d=DISHES[st.d];
   const items=d.ing.map((x,i)=>`<button class="xi" data-act="xl" data-i="${i}" aria-label="${esc(x.en)}"><span class="ib cr${isHid(x)?' hid':''}" style="animation-delay:${-(i*.55%4.5).toFixed(2)}s;${cropBg(d,x)}"><b class="nb">${i+1}</b></span></button>`).join('');
   const list=d.ing.map((x,i)=>`<li><button class="lg" data-act="xl" data-i="${i}"><span class="lc cr${isHid(x)?' hid':''}" style="${cropBg(d,x)}"></span><b class="en" style="font-weight:600">${i+1}. ${esc(x.en)}</b><small>${esc(x.ar)}</small></button></li>`).join('');
-  return `<p class="tip">${esc(t.exTip)}</p><div class="exw" id="exw"><div><div class="scene" id="scene"><div class="core"><img src="${IMGS[d.img]}" alt="${esc(d.en)}"></div>${items}</div><div class="cap" id="cap" aria-live="polite"></div></div>
+  return `<p class="tip">${esc(t.exTip)}</p><div class="exw" id="exw"><div><div class="scene" id="scene"><div class="core"><img src="${IMGS[d.img]}" alt="${esc(d.en)}" style="--z:${d.cz||1.12}"></div>${items}</div><div class="cap" id="cap" aria-live="polite"></div></div>
    <div><div class="row"><button class="btn sm" id="xb" data-act="xk">${esc(t.exBtn[1])}</button></div>
    <input class="xr" id="xr" type="range" min="0" max="100" value="0" aria-label="${esc(t.exBtn[0])}">
    <ul class="legend">${list}</ul>${d.ing.some(x=>!ingImg(x))?`<div class="note">${esc(t.exNote)}</div>`:''}</div></div>`;
